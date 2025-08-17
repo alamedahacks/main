@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Alameda Hacks</title>
+</head>
+<body>
+  <h1>Register</h1>
+  <form id="regForm">
+    <input id="fullName" placeholder="Full Name" required /><br>
+    <input id="email" type="email" placeholder="Email" required /><br>
+    <input id="discordUsername" placeholder="Discord Username" required /><br>
+    <button id="submitBtn" type="submit">Submit</button>
+  </form>
+  <script>
+  document.getElementById('regForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = {
+      fullName: document.getElementById('fullName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      discordUsername: document.getElementById('discordUsername').value.trim(),
+      registrationType: 'solo',
+      soloPreference: '',
+      teamSize: 1,
+      teamMembers: [],
+      programmingLanguages: '',
+      additionalComments: ''
+    };
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      if (res.ok) {
+        alert('Registration successful!');
+      } else {
+        alert('Failed to submit.');
+      }
+    } catch (err) {
+      alert('Error: ' + err.message);
+    }
+  });
+  </script>
+</body>
+</html>

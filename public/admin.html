@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Alameda Hacks</title>
+</head>
+<body>
+  <h1>Registrations Admin</h1>
+  <a href="/export.csv">Download CSV</a>
+  <table border="1" id="table" style="margin-top:20px;width:100%;">
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Discord</th>
+        <th>Type</th>
+        <th>Solo Pref</th>
+        <th>Team Size</th>
+        <th>Team Members</th>
+        <th>Languages</th>
+        <th>Comments</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+<script>
+async function load() {
+  const res = await fetch('/api/registrations');
+  const data = await res.json();
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML = '';
+  for (const r of data.reverse()) {
+    const tr = document.createElement('tr');
+    const tds = [
+      r.timestamp || '',
+      r.fullName || '',
+      r.email || '',
+      r.discordUsername || '',
+      r.registrationType || '',
+      r.soloPreference || '',
+      r.teamSize || '',
+      JSON.stringify(r.teamMembers || []),
+      r.programmingLanguages || '',
+      r.additionalComments || ''
+    ];
+    for (const val of tds) {
+      const td = document.createElement('td');
+      td.textContent = val;
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+load();
+</script>
+</body>
+</html>
